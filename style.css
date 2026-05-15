@@ -1,0 +1,294 @@
+/* =========================
+   ОБЩИЕ НАСТРОЙКИ
+========================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    position: relative;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.hero-bg{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-content{
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    color: white;
+
+    padding: 20px;
+}
+
+.hero-content h1{
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.hero-content p{
+    max-width: 700px;
+    margin: auto;
+    font-size: 24px;
+}
+
+/* КНОПКА */
+
+.btn{
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 15px 35px;
+
+    background: orange;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.btn:hover{
+    background: darkorange;
+    transform: scale(1.05);
+}
+
+/* =========================
+   СЕКЦИИ
+========================= */
+
+.section{
+    padding: 80px 10%;
+}
+
+.section h2{
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 42px;
+}
+
+.dark{
+    background: #1f1f1f;
+    color: white;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-container{
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text{
+    flex: 1;
+}
+
+.about-image{
+    flex: 1;
+}
+
+.about-image img{
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card{
+    flex: 1;
+    min-width: 250px;
+
+    background: white;
+    color: black;
+
+    padding: 30px;
+    border-radius: 20px;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+}
+
+.card h3{
+    margin-bottom: 15px;
+}
+
+/* =========================
+   ГАЛЕРЕЯ
+========================= */
+
+.gallery{
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(250px,1fr));
+
+    gap: 20px;
+}
+
+.gallery img{
+    width: 100%;
+    border-radius: 20px;
+
+    transition: 0.3s;
+}
+
+.gallery img:hover{
+    transform: scale(1.05);
+}
+
+/* =========================
+   LEVELS
+========================= */
+
+.levels{
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.level{
+    flex: 1;
+    min-width: 250px;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+.reviews{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.review-card{
+    flex: 1;
+    min-width: 250px;
+
+    background: #2d2d2d;
+
+    padding: 30px;
+
+    border-radius: 20px;
+}
+
+.review-card h3{
+    color: gold;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   ABOUT US
+========================= */
+
+.about-us{
+    max-width: 900px;
+    margin: auto;
+
+    text-align: center;
+}
+
+.about-us p{
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background: black;
+    color: white;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+.socials{
+    margin-top: 15px;
+}
+
+.socials a{
+    color: orange;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+/* =========================
+   АДАПТИВНОСТЬ
+========================= */
+
+@media(max-width: 768px){
+
+    .hero-content h1{
+        font-size: 50px;
+    }
+
+    .hero-content p{
+        font-size: 18px;
+    }
+
+    .about-container{
+        flex-direction: column;
+    }
+
+}

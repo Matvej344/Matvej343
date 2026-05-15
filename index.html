@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Attack</title>
+
+    <style>
+
+        /* =========================
+           ОБЩИЕ СТИЛИ
+        ========================= */
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header{
+            position: relative;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        /* ФОН */
+        header img{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ЗАТЕМНЕНИЕ */
+        .overlay{
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+        }
+
+        /* КОНТЕНТ */
+        .hero-content{
+            position: relative;
+            z-index: 2;
+
+            text-align: center;
+            color: white;
+
+            padding: 20px;
+        }
+
+        .hero-content h1{
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p{
+            font-size: 24px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* =========================
+           КНОПКИ
+        ========================= */
+
+        .buttons{
+            margin-top: 40px;
+        }
+
+        .btn{
+            display: inline-block;
+
+            margin: 10px;
+            padding: 15px 35px;
+
+            background: orange;
+            color: white;
+
+            text-decoration: none;
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background: darkorange;
+            transform: scale(1.05);
+        }
+
+        /* =========================
+           СЕКЦИИ
+        ========================= */
+
+        section{
+            padding: 80px 10%;
+        }
+
+        section h2{
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 40px;
+        }
+
+        .dark{
+            background: #222;
+            color: white;
+        }
+
+        /* =========================
+           ОБ ИГРЕ
+        ========================= */
+
+        .about{
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text{
+            flex: 1;
+        }
+
+        .about-image{
+            flex: 1;
+        }
+
+        .about-image img{
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        /* =========================
+           КАРТОЧКИ
+        ========================= */
+
+        .cards{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card{
+            flex: 1;
+            min-width: 250px;
+
+            background: white;
+            color: black;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-10px);
+        }
+
+        /* =========================
+           ГАЛЕРЕЯ
+        ========================= */
+
+        .gallery{
+            display: grid;
+
+            grid-template-columns:
+            repeat(auto-fit, minmax(250px,1fr));
+
+            gap: 20px;
+        }
+
+        .gallery img{
+            width: 100%;
+            border-radius: 20px;
+
+            transition: 0.3s;
+        }
+
+        .gallery img:hover{
+            transform: scale(1.05);
+        }
+
+        /* =========================
+           ОТЗЫВЫ
+        ========================= */
+
+        .reviews{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .review{
+            flex: 1;
+            min-width: 250px;
+
+            background: white;
+            color: black;
+
+            padding: 30px;
+
+            border-radius: 20px;
+        }
+
+        .review h3{
+            color: gold;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           О НАС
+        ========================= */
+
+        .about-us{
+            max-width: 900px;
+            margin: auto;
+
+            text-align: center;
+            line-height: 1.8;
+            font-size: 20px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer{
+            background: black;
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+        }
+
+        /* =========================
+           АДАПТИВНОСТЬ
+        ========================= */
+
+        @media(max-width:768px){
+
+            .hero-content h1{
+                font-size: 50px;
+            }
+
+            .hero-content p{
+                font-size: 18px;
+            }
+
+            .about{
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <!-- МОЖНО ПОСТАВИТЬ СВОЮ КАРТИНКУ -->
+        <img src="https://i.postimg.cc/1t2PJB5q/image.jpg" alt="Фон игры">
+
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>Bird Attack</h1>
+
+            <p>
+                Запускай птиц из рогатки,
+                уничтожай свинок
+                и проходи сложнейшие уровни!
+            </p>
+
+            <div class="buttons">
+
+                <a href="#gallery" class="btn">
+                    Галерея
+                </a>
+
+                <a href="#reviews" class="btn">
+                    Отзывы
+                </a>
+
+                <a href="#aboutus" class="btn">
+                    О нас
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ================= ОБ ИГРЕ ================= -->
+
+    <section>
+
+        <h2>Об игре</h2>
+
+        <div class="about">
+
+            <div class="about-text">
+
+                <p>
+                    Bird Attack — это веселая игра,
+                    где игрок запускает птиц
+                    из рогатки по свинкам.
+                </p>
+
+                <br>
+
+                <p>
+                    Каждый уровень становится
+                    всё сложнее:
+                    появляются ловушки,
+                    прочные стены
+                    и огромные боссы.
+                </p>
+
+            </div>
+
+            <div class="about-image">
+
+                <!-- МОЖНО ЗАМЕНИТЬ -->
+                <img src="images/gameplay.jpg" alt="Геймплей">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ОСОБЕННОСТИ ================= -->
+
+    <section class="dark">
+
+        <h2>Особенности</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🎯 Физика</h3>
+
+                <p>
+                    Реалистичные разрушения
+                    и интересный геймплей.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🐦 Птицы</h3>
+
+                <p>
+                    Каждая птица
+                    имеет свои способности.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🔥 Сложность</h3>
+
+                <p>
+                    Уровни становятся
+                    всё труднее.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ГАЛЕРЕЯ ================= -->
+
+    <section id="gallery">
+
+        <h2>Галерея</h2>
+
+        <div class="gallery">
+
+            <!-- МОЖНО ВСТАВИТЬ СВОИ ИЗОБРАЖЕНИЯ -->
+
+            <img src="https://i.postimg.cc/j5FqBKvY/image-no-bg-preview-(carve-photos)-(4).png" alt="">
+            <img src="https://i.postimg.cc/hj54NgMD/image-no-bg-preview-(carve-photos)-(1).png" alt="">
+            <img src="https://i.postimg.cc/wvGxnHF6/image-no-bg-preview-(carve-photos).png" alt="">
+            <img src="https://i.postimg.cc/V6Vs2141/image-no-bg-preview-(carve-photos)-(2).png" alt="">
+
+        </div>
+
+    </section>
+
+    <!-- ================= ОТЗЫВЫ ================= -->
+
+    <section class="dark" id="reviews">
+
+        <h2>Отзывы игроков</h2>
+
+        <div class="reviews">
+
+            <div class="review">
+
+                <h3>★★★★★</h3>
+
+                <p>
+                    Очень затягивающая игра!
+                </p>
+
+                <br>
+
+                <span>- Алекс</span>
+
+            </div>
+
+            <div class="review">
+
+                <h3>★★★★★</h3>
+
+                <p>
+                    Физика разрушений просто топ!
+                </p>
+
+                <br>
+
+                <span>- Максим</span>
+
+            </div>
+
+            <div class="review">
+
+                <h3>★★★★★</h3>
+
+                <p>
+                    Лучшие уровни,
+                    в которые я играл!
+                </p>
+
+                <br>
+
+                <span>- Кирилл</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= О НАС ================= -->
+
+    <section id="aboutus">
+
+        <h2>О нас</h2>
+
+        <div class="about-us">
+
+            <p>
+                Мы — небольшая команда разработчиков,
+                которая любит создавать
+                веселые и захватывающие игры.
+            </p>
+
+            <br>
+
+            <p>
+                Bird Attack создавалась
+                с идеей сделать игру,
+                в которую интересно играть
+                как детям,
+                так и взрослым.
+            </p>
+
+            <br>
+
+            <p>
+                Мы постоянно добавляем
+                новые уровни,
+                улучшаем физику
+                и делаем игру ещё интереснее.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Bird Attack
+        </p>
+
+    </footer>
+
+</body>
+</html>
